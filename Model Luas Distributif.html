@@ -1,0 +1,337 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Model Luas Distributif</title>
+<meta name="claude:search" content="Media pembelajaran interaktif matematika tentang sifat distributif perkalian aljabar dengan model luas. Pengguna mengatur koefisien dua faktor, melihat persegi panjang terbagi menjadi bagian luas, membaca penjabarannya, dan mengerjakan soal latihan. Tampilan seperti kertas berpetak dengan petak berwarna. Juga dikenal sebagai area model, perkalian binomial.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: kertas berpetak; kontrol dan model di kiri, penjabaran dan latihan di kanan, satu kolom di layar sempit */
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #55627d;
+  --line: #d5dcea;
+  --grid: #e3e9f4;
+  --sq: #2f6fed;
+  --lin: #e59a0b;
+  --con: #d6456b;
+  --good: #1c8a5a;
+  --bad: #c2392b;
+  --sq-fill: #d4e2fc;
+  --lin-fill: #fbe6bd;
+  --con-fill: #f8d3dd;
+  --f-head: "Space Grotesk", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, sans-serif;
+  --f-math: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1626; --surface: #172036; --ink: #e8edf8; --muted: #9aa8c7; --line: #2c3a5a; --grid: #1e2a47;
+    --sq: #6b9bff; --lin: #f2b84b; --con: #f27a9b; --good: #4cc790; --bad: #ff8a7a;
+    --sq-fill: #213a6e; --lin-fill: #5a4414; --con-fill: #5c2338;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1626; --surface: #172036; --ink: #e8edf8; --muted: #9aa8c7; --line: #2c3a5a; --grid: #1e2a47;
+  --sq: #6b9bff; --lin: #f2b84b; --con: #f27a9b; --good: #4cc790; --bad: #ff8a7a;
+  --sq-fill: #213a6e; --lin-fill: #5a4414; --con-fill: #5c2338;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font: 15px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px; }
+header h1 { font: 700 clamp(1.7rem, 4.5vw, 2.5rem)/1.1 var(--f-head); margin: 0 0 8px; text-wrap: balance; letter-spacing: -0.01em; }
+header p { margin: 0; max-width: 62ch; color: var(--muted); }
+.formula { font-family: var(--f-math); color: var(--ink); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.col { display: grid; gap: 20px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; min-width: 0; }
+.panel h2 { font: 700 1.05rem/1.2 var(--f-head); margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.expr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; font: 500 1.15rem var(--f-math); }
+.expr .grp { display: inline-flex; align-items: center; gap: 4px; }
+.expr .op { color: var(--muted); padding: 0 2px; }
+input[type=number] {
+  width: 3.4em; padding: 6px 4px; text-align: center; font: 500 1.05rem var(--f-math);
+  color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+}
+input[type=number].wide { width: 4.4em; }
+input:focus-visible, button:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--sq); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+.row label { font-weight: 500; }
+input[type=range] { flex: 1 1 160px; min-width: 0; accent-color: var(--sq); }
+.xval { font: 500 1rem var(--f-math); min-width: 3.2em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+button {
+  font: 500 0.9rem var(--f-body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--sq); }
+button.primary { background: var(--sq); border-color: var(--sq); color: #fff; }
+:root[data-theme="dark"] button.primary { color: #0f1626; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.primary { color: #0f1626; } }
+.chip { font-family: var(--f-math); font-size: 0.85rem; }
+svg { display: block; width: 100%; height: auto; max-width: 100%; }
+svg text { font-family: var(--f-math); fill: var(--ink); }
+.c-sq { fill: var(--sq-fill); stroke: var(--sq); } .c-lin { fill: var(--lin-fill); stroke: var(--lin); } .c-con { fill: var(--con-fill); stroke: var(--con); }
+.cell { stroke-width: 2; }
+.dim { fill: var(--muted) !important; font-size: 15px; }
+.brk { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.empty { color: var(--muted); padding: 40px 0; text-align: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 2px solid; }
+.legend .l-sq { background: var(--sq-fill); border-color: var(--sq); } .legend .l-lin { background: var(--lin-fill); border-color: var(--lin); } .legend .l-con { background: var(--con-fill); border-color: var(--con); }
+.steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-family: var(--f-math); font-size: 0.98rem; }
+.steps li { overflow-x: auto; padding: 8px 10px; background: var(--bg); border-radius: 4px; white-space: nowrap; }
+.steps .lbl { display: block; font: 500 0.75rem var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.t-sq { color: var(--sq); font-weight: 600; } .t-lin { color: var(--lin); font-weight: 600; } .t-con { color: var(--con); font-weight: 600; }
+.check { font-size: 0.9rem; color: var(--muted); margin: 10px 0 0; }
+.q { font: 500 1.2rem var(--f-math); margin: 0 0 12px; overflow-x: auto; }
+.ans { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 1.05rem var(--f-math); }
+.ans label { color: var(--muted); }
+#fb { min-height: 1.6em; margin: 12px 0 0; font-weight: 500; }
+#fb.ok { color: var(--good); } #fb.no { color: var(--bad); }
+footer { font-size: 0.85rem; color: var(--muted); display: grid; gap: 6px; }
+footer a { color: var(--sq); overflow-wrap: anywhere; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: no-preference) { .cell { transition: opacity .2s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Model Luas Distributif</h1>
+    <p>Perkalian dua suku dua dapat dilihat sebagai luas persegi panjang yang dipotong menjadi beberapa bagian. Ubah angkanya, lalu perhatikan bagian luas mana yang berubah. Rumusnya: <span class="formula">a(b + c) = ab + ac</span>.</p>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <section class="panel" aria-labelledby="h-atur">
+        <h2 id="h-atur">Atur perkalian</h2>
+        <div class="expr">
+          <span class="grp">(
+            <input id="a" type="number" min="0" max="9" value="1" aria-label="Koefisien x pada faktor pertama">x +
+            <input id="b" type="number" min="0" max="9" value="2" aria-label="Konstanta faktor pertama">)
+          </span>
+          <span class="op">×</span>
+          <span class="grp">(
+            <input id="c" type="number" min="0" max="9" value="1" aria-label="Koefisien x pada faktor kedua">x +
+            <input id="d" type="number" min="0" max="9" value="3" aria-label="Konstanta faktor kedua">)
+          </span>
+        </div>
+        <div class="row">
+          <label for="xs">Nilai x pada gambar</label>
+          <input id="xs" type="range" min="1" max="6" step="1" value="3">
+          <output class="xval" id="xo" for="xs">x = 3</output>
+        </div>
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-model">
+        <h2 id="h-model">Model luas</h2>
+        <div id="stage"></div>
+        <div class="legend">
+          <span><i class="l-sq"></i>bagian x²</span>
+          <span><i class="l-lin"></i>bagian x</span>
+          <span><i class="l-con"></i>bagian konstanta</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" aria-labelledby="h-jabar">
+        <h2 id="h-jabar">Penjabaran</h2>
+        <ol class="steps" id="steps"></ol>
+        <p class="check" id="check"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-latih">
+        <h2 id="h-latih">Latihan</h2>
+        <p class="q" id="q"></p>
+        <div class="ans">
+          <input id="p2" class="wide" type="number" aria-label="Koefisien x kuadrat"><label for="p2">x² +</label>
+          <input id="p1" class="wide" type="number" aria-label="Koefisien x"><label for="p1">x +</label>
+          <input id="p0" class="wide" type="number" aria-label="Konstanta"><label for="p0">&nbsp;</label>
+        </div>
+        <div class="chips">
+          <button class="primary" id="cek" type="button">Periksa jawaban</button>
+          <button id="lihat" type="button">Tampilkan di model</button>
+          <button id="baru" type="button">Soal baru</button>
+        </div>
+        <p id="fb" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div><strong>Disusun oleh</strong> Zalfa Putri Hairani (NIM 2505046047) dan Zaskia Nabila (NIM 2505046043), Pendidikan Matematika, Universitas Mulawarman.</div>
+    <div>Gagasan model luas terinspirasi dari simulasi "Area Model Algebra", PhET Interactive Simulations, University of Colorado Boulder (CC-BY 4.0): <a href="https://phet.colorado.edu/in/simulation/area-model-algebra" target="_blank" rel="noopener">phet.colorado.edu/in/simulation/area-model-algebra</a>. Tampilan, fitur, dan kode halaman ini dibuat baru oleh penyusun.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var presets = [
+    { t: "(x + 2)(x + 3)", v: [1, 2, 1, 3] },
+    { t: "(2x + 1)(x + 4)", v: [2, 1, 1, 4] },
+    { t: "3(x + 2)", v: [0, 3, 1, 2] },
+    { t: "(x + 5)(x + 5)", v: [1, 5, 1, 5] },
+    { t: "(3x + 2)(2x + 1)", v: [3, 2, 2, 1] }
+  ];
+
+  function num(id, lo, hi) {
+    var n = parseInt($(id).value, 10);
+    if (isNaN(n)) n = 0;
+    return Math.max(lo, Math.min(hi, n));
+  }
+  function fac(p, q) {
+    var s = [];
+    if (p) s.push(p === 1 ? "x" : p + "x");
+    if (q) s.push(String(q));
+    return s.join(" + ") || "0";
+  }
+  function term(c, v) {
+    if (!c) return "";
+    if (v === "") return String(c);
+    return (c === 1 ? "" : c) + v;
+  }
+  function poly(c2, c1, c0) {
+    return [term(c2, "x²"), term(c1, "x"), term(c0, "")].filter(Boolean).join(" + ") || "0";
+  }
+  function showFac(p, q) { var s = fac(p, q); return (p && q) ? "(" + s + ")" : (p ? s : s); }
+
+  var svgNS = "http://www.w3.org/2000/svg";
+
+  function render() {
+    var a = num("a", 0, 9), b = num("b", 0, 9), c = num("c", 0, 9), d = num("d", 0, 9);
+    var x = num("xs", 1, 6);
+    $("xo").textContent = "x = " + x;
+    var W = a * x + b, H = c * x + d;
+    var stage = $("stage"), steps = $("steps");
+
+    if (W === 0 || H === 0) {
+      stage.innerHTML = '<p class="empty">Salah satu faktor bernilai 0, jadi luasnya 0. Isi koefisien atau konstanta dengan angka lebih dari 0.</p>';
+      steps.innerHTML = ""; $("check").textContent = "";
+      return;
+    }
+
+    var VW = 640, VH = 430, L = 74, T = 52, maxW = 540, maxH = 350;
+    var u = Math.min(maxW / W, maxH / H);
+    var cols = [{ w: a * x * u, lab: term(a, "x"), k: a }, { w: b * u, lab: term(b, ""), k: b }];
+    var rows = [{ h: c * x * u, lab: term(c, "x"), k: c }, { h: d * u, lab: term(d, ""), k: d }];
+    var cls = [["c-sq", "c-lin"], ["c-lin", "c-con"]];
+    // koefisien tiap sel: baris (j) x kolom (i)
+    var txt = [
+      [term(a * c, "x²"), term(b * c, "x")],
+      [term(a * d, "x"), term(b * d, "")]
+    ];
+    var out = '<svg viewBox="0 0 ' + VW + " " + VH + '" role="img" aria-label="Persegi panjang dengan lebar ' + fac(a, b) + " dan tinggi " + fac(c, d) + '">';
+    var cx0 = L;
+    for (var i = 0; i < 2; i++) {
+      if (cols[i].w > 0) {
+        var mid = cx0 + cols[i].w / 2;
+        out += '<path class="brk" d="M' + cx0 + " " + (T - 8) + "v-6h" + cols[i].w + 'v6"/>';
+        out += '<text class="dim" x="' + mid + '" y="' + (T - 22) + '" text-anchor="middle">' + cols[i].lab + "</text>";
+      }
+      var cy0 = T;
+      for (var j = 0; j < 2; j++) {
+        if (cols[i].w > 0 && rows[j].h > 0) {
+          out += '<rect class="cell ' + cls[j][i] + '" x="' + cx0 + '" y="' + cy0 + '" width="' + cols[i].w + '" height="' + rows[j].h + '" rx="2"/>';
+          var fs = Math.max(11, Math.min(22, cols[i].w / (txt[j][i].length + 1.5), rows[j].h * 0.6));
+          if (cols[i].w > 22 && rows[j].h > 16) {
+            out += '<text x="' + (cx0 + cols[i].w / 2) + '" y="' + (cy0 + rows[j].h / 2) + '" text-anchor="middle" dominant-baseline="central" font-size="' + fs.toFixed(1) + '" font-weight="600">' + txt[j][i] + "</text>";
+          }
+        }
+        cy0 += rows[j].h;
+      }
+      cx0 += cols[i].w;
+    }
+    var cy = T;
+    for (var j2 = 0; j2 < 2; j2++) {
+      if (rows[j2].h > 0) {
+        out += '<path class="brk" d="M' + (L - 8) + " " + cy + "h-6v" + rows[j2].h + 'h6"/>';
+        out += '<text class="dim" x="' + (L - 22) + '" y="' + (cy + rows[j2].h / 2) + '" text-anchor="end" dominant-baseline="central">' + rows[j2].lab + "</text>";
+      }
+      cy += rows[j2].h;
+    }
+    out += "</svg>";
+    stage.innerHTML = out;
+
+    // penjabaran
+    var ac = a * c, ad = a * d, bc = b * c, bd = b * d;
+    var f1 = showFac(a, b), f2 = showFac(c, d);
+    var pieces = [];
+    if (ac) pieces.push('<span class="t-sq">' + term(ac, "x²") + "</span>");
+    if (ad) pieces.push('<span class="t-lin">' + term(ad, "x") + "</span>");
+    if (bc) pieces.push('<span class="t-lin">' + term(bc, "x") + "</span>");
+    if (bd) pieces.push('<span class="t-con">' + term(bd, "") + "</span>");
+    var one = (a && b) || (c && d);
+    steps.innerHTML =
+      '<li><span class="lbl">Perkalian</span>' + (f1 + " × " + f2).replace(/ × /, (a && b) || (c && d) ? " × " : " × ") + "</li>" +
+      '<li><span class="lbl">Jumlah luas tiap bagian</span>= ' + pieces.join(" + ") + "</li>" +
+      '<li><span class="lbl">Bentuk sederhana</span>= <strong>' + poly(ac, ad + bc, bd) + "</strong></li>";
+    var area = W * H;
+    var chk = ac * x * x + (ad + bc) * x + bd;
+    $("check").textContent = "Pengecekan: untuk x = " + x + ", lebar " + W + " dan tinggi " + H + " menghasilkan luas " + W + " × " + H + " = " + area + ". Bentuk sederhananya juga bernilai " + chk + ".";
+  }
+
+  // preset chips
+  presets.forEach(function (p) {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "chip"; btn.textContent = p.t;
+    btn.addEventListener("click", function () { setVals(p.v); });
+    $("chips").appendChild(btn);
+  });
+  function setVals(v) {
+    ["a", "b", "c", "d"].forEach(function (id, i) { $(id).value = v[i]; });
+    render();
+  }
+  ["a", "b", "c", "d", "xs"].forEach(function (id) { $(id).addEventListener("input", render); });
+
+  // latihan
+  var cur = null;
+  function rnd(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+  function newQ() {
+    cur = [rnd(1, 3), rnd(1, 6), rnd(1, 3), rnd(1, 6)];
+    $("q").textContent = "(" + fac(cur[0], cur[1]) + ")(" + fac(cur[2], cur[3]) + ") = ?";
+    ["p2", "p1", "p0"].forEach(function (id) { $(id).value = ""; });
+    $("fb").textContent = ""; $("fb").className = "";
+  }
+  $("baru").addEventListener("click", newQ);
+  $("lihat").addEventListener("click", function () { setVals(cur); });
+  $("cek").addEventListener("click", function () {
+    var a = cur[0], b = cur[1], c = cur[2], d = cur[3];
+    var e2 = a * c, e1 = a * d + b * c, e0 = b * d;
+    var g2 = $("p2").value, g1 = $("p1").value, g0 = $("p0").value;
+    var fb = $("fb");
+    if (g2 === "" || g1 === "" || g0 === "") { fb.className = "no"; fb.textContent = "Isi ketiga kotak dulu."; return; }
+    if (+g2 === e2 && +g1 === e1 && +g0 === e0) {
+      fb.className = "ok"; fb.textContent = "Benar: " + poly(e2, e1, e0) + ".";
+    } else {
+      var hint = [];
+      if (+g2 !== e2) hint.push("x²");
+      if (+g1 !== e1) hint.push("x");
+      if (+g0 !== e0) hint.push("konstanta");
+      fb.className = "no";
+      fb.textContent = "Belum tepat pada bagian " + hint.join(", ") + ". Tekan \"Tampilkan di model\" untuk melihat luas tiap bagian.";
+    }
+  });
+
+  newQ();
+  render();
+})();
+</script>
+
+</body></html>
